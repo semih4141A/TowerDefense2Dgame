@@ -6,7 +6,6 @@ public class HomingBullet : MonoBehaviour
     public float speed = 15f;
     public int damage = 1;
     public float lifetime = 5f;
-
     private Transform target;
 
     public void Seek(Transform _target)

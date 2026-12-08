@@ -7,7 +7,6 @@ public class Tower : MonoBehaviour
     public float fireRate = 1f;
     public GameObject homingBulletPrefab;
     public Transform firePoint;
-
     private float fireCountdown = 0f;
     private Transform target;
 
