@@ -5,9 +5,7 @@ public class BuildSpot : MonoBehaviour
     [Header("Build Spot Settings")]
     public GameObject towerPrefab;
     public int towercost = 3;
-
     private bool isPlayerinside = false;
-
     private PlayerController player;
 
     private void OnTriggerEnter2D(Collider2D collision)

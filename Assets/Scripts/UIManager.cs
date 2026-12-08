@@ -6,7 +6,6 @@ public class UIManager : MonoBehaviour
     [Header("UI Panels")]
     public GameObject gameOverPanel;
     public GameObject victoryPanel;
-
     private void Start()
     {
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
