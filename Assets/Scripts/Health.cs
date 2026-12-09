@@ -18,6 +18,7 @@ public class Health : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Color originalColor;
     private bool isFlashing = false;
+    private bool isDead = false;
 
     private void Awake()
     {
@@ -32,11 +33,13 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (isDead) return;
         currentHealth -= damage;
         OnTakeDamage?.Invoke();
 
         if (flashOnDamage && spriteRenderer != null && !isFlashing)
         {
+            StopAllCoroutines();
             StartCoroutine(FlashRoutine());
         }
 
@@ -61,7 +64,17 @@ public class Health : MonoBehaviour
 
     private void Die()
     {
+        if (isDead) return;
+        isDead = true;
         OnDeath?.Invoke();
-        Destroy(gameObject);
+
+        Collider2D col = GetComponent<Collider2D>();
+        if (col != null) col.enabled = false;
+
+
+
+        float delay = (flashOnDamage && spriteRenderer != null) ? flashDuration : 0f;
+
+        Destroy(gameObject, delay);
     }
 }

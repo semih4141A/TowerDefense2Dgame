@@ -26,6 +26,8 @@ public class WaveManager : MonoBehaviour
     [Header("Wave List")]
     public List<Wave> waves;
 
+
+
     private int currentWaveIndex = 0;
     private int activeCoroutines = 0;
 

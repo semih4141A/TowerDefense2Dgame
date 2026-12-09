@@ -15,6 +15,17 @@ public class PlayerController : MonoBehaviour
     public Transform firePoint;
     public GameObject bulletPrefab;
 
+    [Header("Shotgun Mode")]
+    public bool isShotgunMode = false;
+    public float rifleFireRate = 0.2f;
+    public float shotgunFireRate = 0.7f;
+    public int shotgunPelletCount = 5;
+    public float shotgunSpreadAngle = 25f;
+    public float shotgunBulletLifetime = 0.35f;
+    public float shotgunKnockback = 1.5f;
+    private float nextFireTime = 0f;
+
+
     [Header("Economy")]
     public int coins = 0;
 
@@ -48,9 +59,18 @@ public class PlayerController : MonoBehaviour
     private void OnAttack(InputValue value)
     {
         if (GameManager.Instance?.IsGameEnded == true) return;
+        if (Time.time < nextFireTime) return;
 
         Shoot();
 
+    }
+
+    private void OnSwitchWeapon(InputValue value)
+    {
+        if (GameManager.Instance?.IsGameEnded == true) return;
+
+        isShotgunMode = !isShotgunMode;
+        Debug.Log("Silah: " + (isShotgunMode ? "Shotgun" : "Rifle"));
     }
 
     private void UpdateCrosshairPosition()
@@ -66,9 +86,31 @@ public class PlayerController : MonoBehaviour
 
     private void Shoot()
     {
+        if (!isShotgunMode)
+        {
+            nextFireTime = Time.time + rifleFireRate;
+            Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        }
+        else
+        {
+            nextFireTime = Time.time + shotgunFireRate;
+            float startAngle = -shotgunSpreadAngle / 2f;
+            float angleStep = shotgunSpreadAngle / (shotgunPelletCount - 1);
 
-        Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
-
+            for (int i = 0; i < shotgunPelletCount; i++)
+            {
+                float currentOffset = startAngle + (angleStep * i);
+                Quaternion rot = firePoint.rotation * Quaternion.Euler(0, 0, currentOffset);
+                GameObject pellet = Instantiate(bulletPrefab, firePoint.position, rot);
+                Bullet bulletScript = pellet.GetComponent<Bullet>();
+                if (bulletScript != null)
+                {
+                    bulletScript.maxHits = 2;
+                    bulletScript.knockbackForce = shotgunKnockback;
+                }
+                Destroy(pellet, shotgunBulletLifetime);
+            }
+        }
     }
 
     public void AddCoin(int amount)
