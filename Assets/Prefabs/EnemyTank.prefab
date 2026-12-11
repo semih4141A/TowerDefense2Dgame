@@ -49,9 +49,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c59dd019695d70488f03e86605dd7c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  movespeed: 2
-  coinreward: 1
+  movespeed: 3
+  coinreward: 2
   damageToBase: 1
+  damageToPlayer: 2
+  attackCooldown: 1
   coinPrefab: {fileID: 531459611092601017, guid: 4246aa2c822500647bcd9926bc4ea01f, type: 3}
 --- !u!50 &5714465120507479569
 Rigidbody2D:
@@ -130,6 +132,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 10
   currentHealth: 10
+  flashOnDamage: 1
+  flashDuration: 0.1
 --- !u!58 &-6611201059823673629
 CircleCollider2D:
   m_ObjectHideFlags: 0

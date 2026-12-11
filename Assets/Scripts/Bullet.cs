@@ -37,11 +37,7 @@ public class Bullet : MonoBehaviour
 
                 if (knockbackForce > 0f)
                 {
-                    Rigidbody2D enemyRb = enemy.GetComponent<Rigidbody2D>();
-                    if (enemyRb != null)
-                    {
-                        enemyRb.AddForce(transform.right * knockbackForce, ForceMode2D.Impulse);
-                    }
+                    enemy.ApplyKnockback(transform.right, knockbackForce);
                 }
 
                 if (currentHits >= maxHits)

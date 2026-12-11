@@ -109,6 +109,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   speed: 20
   lifetime: 3
+  damage: 1
+  maxHits: 1
+  knockbackForce: 0.5
 --- !u!58 &-1222362876342180267
 CircleCollider2D:
   m_ObjectHideFlags: 0

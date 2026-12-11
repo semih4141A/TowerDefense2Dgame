@@ -24,6 +24,8 @@ public class PlayerController : MonoBehaviour
     public float shotgunBulletLifetime = 0.35f;
     public float shotgunKnockback = 1.5f;
     private float nextFireTime = 0f;
+    private Vector2 knockbackVelocity;
+    private float knockbackTimer = 0f;
 
 
     [Header("Economy")]
@@ -47,9 +49,18 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         if (GameManager.Instance?.IsGameEnded == true) return;
-        rb.MovePosition(rb.position + moveInput.normalized * moveSpeed * Time.fixedDeltaTime);
 
+        Vector2 move = moveInput.normalized * moveSpeed;
+
+        if (knockbackTimer > 0f)
+        {
+            knockbackTimer -= Time.fixedDeltaTime;
+            move += knockbackVelocity;
+        }
+
+        rb.MovePosition(rb.position + move * Time.fixedDeltaTime);
     }
+
     private void OnMove(InputValue value)
     {
         moveInput = value.Get<Vector2>();
@@ -122,8 +133,7 @@ public class PlayerController : MonoBehaviour
     public void ApplyKnockback(Vector2 attackerPosition, float force)
     {
         Vector2 knockbackDirection = (transform.position - (Vector3)attackerPosition).normalized;
-
-        rb.linearVelocity = Vector2.zero;
-        rb.AddForce(knockbackDirection * force, ForceMode2D.Impulse);
+        knockbackVelocity = knockbackDirection * force * 4f;
+        knockbackTimer = 0.15f;
     }
 }

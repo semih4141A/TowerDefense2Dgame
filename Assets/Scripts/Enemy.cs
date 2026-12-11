@@ -21,6 +21,9 @@ public class Enemy : MonoBehaviour
     private Transform target;
     private Rigidbody2D rb;
 
+    private Vector2 knockbackVelocity;
+    private float knockbackTimer = 0f;
+
 
     private Health health;
 
@@ -62,9 +65,22 @@ public class Enemy : MonoBehaviour
         if (target == null) return;
 
         Vector2 direction = (target.position - transform.position).normalized;
-        rb.MovePosition(rb.position + direction * movespeed * Time.fixedDeltaTime);
+        Vector2 move = direction * movespeed;
+
+        if (knockbackTimer > 0f)
+        {
+            knockbackTimer -= Time.fixedDeltaTime;
+            move += knockbackVelocity;
+        }
+
+        rb.MovePosition(rb.position + move * Time.fixedDeltaTime);
     }
 
+    public void ApplyKnockback(Vector2 hitDirection, float force)
+    {
+        knockbackVelocity = hitDirection.normalized * force * 4f;
+        knockbackTimer = 0.12f;
+    }
     public void TakeDamage(int damage)
     {
         if (health != null)
