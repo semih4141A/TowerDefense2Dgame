@@ -15,6 +15,8 @@ public class Health : MonoBehaviour
     public event Action OnTakeDamage;
     public event Action OnDeath;
 
+    public event Action<int, int> OnHealthChanged;
+
     private SpriteRenderer spriteRenderer;
     private Color originalColor;
     private bool isFlashing = false;
@@ -23,6 +25,7 @@ public class Health : MonoBehaviour
     private void Awake()
     {
         currentHealth = maxHealth;
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (spriteRenderer != null)
@@ -35,6 +38,7 @@ public class Health : MonoBehaviour
     {
         if (isDead) return;
         currentHealth -= damage;
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
         OnTakeDamage?.Invoke();
 
         if (flashOnDamage && spriteRenderer != null && !isFlashing)

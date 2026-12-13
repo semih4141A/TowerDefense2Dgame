@@ -32,6 +32,10 @@ public class PlayerController : MonoBehaviour
     public int coins = 0;
 
 
+    public event Action<int> OnCoinsChanged;
+    public event Action<bool> OnWeaponChanged;
+
+
     private Vector2 mouseworldposition;
     private void Start()
     {
@@ -81,6 +85,7 @@ public class PlayerController : MonoBehaviour
         if (GameManager.Instance?.IsGameEnded == true) return;
 
         isShotgunMode = !isShotgunMode;
+        OnWeaponChanged?.Invoke(isShotgunMode);
         Debug.Log("Silah: " + (isShotgunMode ? "Shotgun" : "Rifle"));
     }
 
@@ -127,7 +132,9 @@ public class PlayerController : MonoBehaviour
     public void AddCoin(int amount)
     {
         coins += amount;
+        OnCoinsChanged?.Invoke(coins);
         Debug.Log("Mevcut Altın: " + coins);
+
     }
 
     public void ApplyKnockback(Vector2 attackerPosition, float force)

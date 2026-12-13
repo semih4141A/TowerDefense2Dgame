@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+
 [System.Serializable]
 public class WaveGroup
 {
@@ -28,6 +29,10 @@ public class WaveManager : MonoBehaviour
 
 
 
+    public event System.Action<int, int, string> OnWaveChanged;
+
+
+
     private int currentWaveIndex = 0;
     private int activeCoroutines = 0;
 
@@ -43,6 +48,7 @@ public class WaveManager : MonoBehaviour
     {
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver) yield break;
         Wave currentWave = waves[currentWaveIndex];
+        OnWaveChanged?.Invoke(currentWaveIndex + 1, waves.Count, currentWave.waveName);
         activeCoroutines = currentWave.waveGroups.Count;
 
         foreach (WaveGroup group in currentWave.waveGroups)
