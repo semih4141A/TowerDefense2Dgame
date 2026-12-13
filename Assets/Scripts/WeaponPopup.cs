@@ -31,6 +31,11 @@ public class WeaponPopup : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (playerTransform == null)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
         transform.position = playerTransform.position + offset;
         transform.rotation = Quaternion.identity;
     }

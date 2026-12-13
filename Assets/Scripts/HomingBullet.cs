@@ -6,11 +6,30 @@ public class HomingBullet : MonoBehaviour
     public float speed = 15f;
     public int damage = 1;
     public float lifetime = 5f;
-    private Transform target;
 
-    public void Seek(Transform _target)
+    [Header("Special Effects (Optional)")]
+    public float explosionRadius = 0f;
+    [Range(0f, 1f)] public float splashDamageMultiplier = 0.5f;
+    [Range(0f, 0.9f)] public float slowPercent = 0f;
+    public float slowDuration = 2f;
+
+    private Transform target;
+    private Vector3 lastDirection = Vector3.right;
+
+    public void Setup(Transform _target, int _damage, float _speed, float _explosionRadius = 0f, float _slowPercent = 0f, float _slowDuration = 2f)
     {
         target = _target;
+        damage = _damage;
+        speed = _speed;
+        explosionRadius = _explosionRadius;
+        slowPercent = _slowPercent;
+        slowDuration = _slowDuration;
+
+        if (target != null)
+        {
+            lastDirection = (target.position - transform.position).normalized;
+            RotateTowards(lastDirection);
+        }
     }
 
     private void Start()
@@ -20,29 +39,68 @@ public class HomingBullet : MonoBehaviour
 
     private void Update()
     {
-        if (target == null)
+        if (target != null)
         {
-            Destroy(gameObject);
-            return;
+            lastDirection = (target.position - transform.position).normalized;
+            RotateTowards(lastDirection);
+
+            if (Vector2.Distance(transform.position, target.position) <= 0.25f)
+            {
+                HitTarget(target.GetComponent<Enemy>());
+                return;
+            }
         }
 
-        Vector2 direction = (target.position - transform.position).normalized;
-        transform.position += (Vector3)direction * speed * Time.deltaTime;
+        transform.position += lastDirection * speed * Time.deltaTime;
+    }
 
-        if (Vector2.Distance(transform.position, target.position) <= 0.2f)
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (target == null && other.CompareTag("Enemy"))
         {
-            HitTarget();
+            HitTarget(other.GetComponent<Enemy>());
         }
     }
 
-    private void HitTarget()
+    private void HitTarget(Enemy primaryEnemy)
     {
-        Health enemyHealth = target.GetComponent<Health>();
-        if (enemyHealth != null)
+        if (primaryEnemy != null)
         {
-            enemyHealth.TakeDamage(damage);
+            primaryEnemy.TakeDamage(damage);
+
+            if (slowPercent > 0f)
+            {
+                primaryEnemy.ApplySlow(slowPercent, slowDuration);
+            }
+        }
+
+        if (explosionRadius > 0f)
+        {
+            int splashDamage = Mathf.Max(1, Mathf.RoundToInt(damage * splashDamageMultiplier));
+            Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
+
+            foreach (Collider2D hit in hits)
+            {
+                if (!hit.CompareTag("Enemy")) continue;
+
+                Enemy splashEnemy = hit.GetComponent<Enemy>();
+                if (splashEnemy != null && splashEnemy != primaryEnemy)
+                {
+                    splashEnemy.TakeDamage(splashDamage);
+                    if (slowPercent > 0f)
+                    {
+                        splashEnemy.ApplySlow(slowPercent, slowDuration);
+                    }
+                }
+            }
         }
 
         Destroy(gameObject);
+    }
+
+    private void RotateTowards(Vector3 dir)
+    {
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 }

@@ -7,6 +7,8 @@ public class Enemy : MonoBehaviour
     public float movespeed = 2f;
     public int coinreward = 1;
     public int damageToBase = 1;
+    private float slowTimer = 0f;
+    private float slowMultiplier = 1f;
 
     [Header("Player Attack Settings")]
     public int damageToPlayer = 1;
@@ -62,10 +64,11 @@ public class Enemy : MonoBehaviour
 
     private void FixedUpdate()
     {
+        UpdateSlowTimer();
         if (target == null) return;
 
         Vector2 direction = (target.position - transform.position).normalized;
-        Vector2 move = direction * movespeed;
+        Vector2 move = direction * movespeed * slowMultiplier;
 
         if (knockbackTimer > 0f)
         {
@@ -132,5 +135,27 @@ public class Enemy : MonoBehaviour
                 lastAttackTime = Time.time;
             }
         }
+    }
+
+    private void UpdateSlowTimer()
+    {
+        if (slowTimer > 0f)
+        {
+            slowTimer -= Time.deltaTime;
+            if (slowTimer <= 0f)
+            {
+                slowMultiplier = 1f;
+            }
+        }
+    }
+
+    public void ApplySlow(float slowPercent, float duration)
+    {
+        float targetMultiplier = Mathf.Clamp(1f - slowPercent, 0.1f, 1f);
+        if (targetMultiplier < slowMultiplier || slowTimer <= 0f)
+        {
+            slowMultiplier = targetMultiplier;
+        }
+        slowTimer = Mathf.Max(slowTimer, duration);
     }
 }

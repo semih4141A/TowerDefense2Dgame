@@ -1,5 +1,5 @@
+using System.Collections.Generic;
 using UnityEngine;
-using System.Collections;
 
 public class Bullet : MonoBehaviour
 {
@@ -11,7 +11,14 @@ public class Bullet : MonoBehaviour
     public float knockbackForce = 0f;
 
     private int currentHits = 0;
-    private Enemy lastHitEnemy;
+    private List<Enemy> hitEnemies = new List<Enemy>();
+
+    public void Setup(int _damage, float _speed, int _maxHits)
+    {
+        damage = _damage;
+        speed = _speed;
+        maxHits = _maxHits;
+    }
 
     private void Start()
     {
@@ -20,7 +27,6 @@ public class Bullet : MonoBehaviour
 
     private void Update()
     {
-
         transform.Translate(Vector2.right * speed * Time.deltaTime);
     }
 
@@ -29,9 +35,9 @@ public class Bullet : MonoBehaviour
         if (collision.CompareTag("Enemy"))
         {
             Enemy enemy = collision.GetComponent<Enemy>();
-            if (enemy != null && enemy != lastHitEnemy)
+            if (enemy != null && !hitEnemies.Contains(enemy))
             {
-                lastHitEnemy = enemy;
+                hitEnemies.Add(enemy);
                 currentHits++;
                 enemy.TakeDamage(damage);
 
@@ -51,5 +57,4 @@ public class Bullet : MonoBehaviour
             Destroy(gameObject);
         }
     }
-
 }
