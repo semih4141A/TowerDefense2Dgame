@@ -1814,8 +1814,72 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e4331f6767cbab4b927e5c163680b4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildSpot
-  towerPrefab: {fileID: 7507638980352565543, guid: 53eeaea68c07b6a4b8209c1db7758213, type: 3}
-  towercost: 3
+  towerPrefabs:
+  - {fileID: 5511205072794888593, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
+  - {fileID: 5511205072794888593, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+  - {fileID: 5511205072794888593, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
+  - {fileID: 5511205072794888593, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
+--- !u!1001 &561523379
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 345736066084009209, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.27757
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.02561
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8250136987425892831, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
+      propertyPath: m_Name
+      value: TowerCannoneer
+      objectReference: {fileID: 0}
+    - target: {fileID: 8250136987425892831, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 93a21c5a69e51fa46a3d4e8b27e40a14, type: 3}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -2469,6 +2533,67 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a542e6e933571a74db8c6f427efd23b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+--- !u!1001 &1140194290
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 345736066084009209, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.2615914
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.020795584
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8250136987425892831, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
+      propertyPath: m_Name
+      value: TowerBallista
+      objectReference: {fileID: 0}
+    - target: {fileID: 8250136987425892831, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7b1c1eb5bf1d7534a91877a53151f8aa, type: 3}
 --- !u!1 &1153851591
 GameObject:
   m_ObjectHideFlags: 0
@@ -3767,6 +3892,67 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1490343772}
   m_CullTransparentMesh: 1
+--- !u!1001 &1524869568
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 345736066084009209, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.5173202
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5.966483
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8250136987425892831, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
+      propertyPath: m_Name
+      value: TowerArcher
+      objectReference: {fileID: 0}
+    - target: {fileID: 8250136987425892831, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9bf8dbac766938d46a87bdbf582c51cb, type: 3}
 --- !u!1 &1558636646
 GameObject:
   m_ObjectHideFlags: 0
@@ -3985,6 +4171,67 @@ MonoBehaviour:
   waveFadeDuration: 3
   player: {fileID: 1939837525}
   waveManager: {fileID: 1330842150}
+--- !u!1001 &1696036529
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.558338
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.6963198
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8250136987425892831, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_Name
+      value: TowerIceWizard
+      objectReference: {fileID: 0}
+    - target: {fileID: 8250136987425892831, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
 --- !u!1 &1737687195
 GameObject:
   m_ObjectHideFlags: 0
@@ -4285,3 +4532,7 @@ SceneRoots:
   - {fileID: 1660632730}
   - {fileID: 847478083}
   - {fileID: 447970275}
+  - {fileID: 1696036529}
+  - {fileID: 561523379}
+  - {fileID: 1140194290}
+  - {fileID: 1524869568}

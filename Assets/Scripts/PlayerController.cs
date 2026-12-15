@@ -44,6 +44,7 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         if (GameManager.Instance?.IsGameEnded == true) return;
+        if (Time.timeScale == 0f) return;
         mouseworldposition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
 
 
@@ -102,6 +103,7 @@ public class PlayerController : MonoBehaviour
 
     private void Shoot()
     {
+        if (Time.timeScale == 0f) return;
         if (!isShotgunMode)
         {
             nextFireTime = Time.time + rifleFireRate;

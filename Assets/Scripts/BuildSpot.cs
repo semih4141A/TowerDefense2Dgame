@@ -2,11 +2,22 @@ using UnityEngine;
 
 public class BuildSpot : MonoBehaviour
 {
-    [Header("Tower Prefabs (1: Archer, 2: Ballista, 3: Cannoneer, 4: IceWizard)")]
+    [Header("Tower Prefabs")]
     public Tower[] towerPrefabs;
+
+    [Header("Prompt")]
+    public GameObject interactPrompt;
 
     private bool isPlayerInside = false;
     private PlayerController player;
+
+    private void Start()
+    {
+        if (interactPrompt != null)
+        {
+            interactPrompt.SetActive(false);
+        }
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -15,6 +26,7 @@ public class BuildSpot : MonoBehaviour
         {
             isPlayerInside = true;
             player = p;
+            if (interactPrompt != null) interactPrompt.SetActive(true);
         }
     }
 
@@ -25,34 +37,44 @@ public class BuildSpot : MonoBehaviour
         {
             isPlayerInside = false;
             player = null;
+            if (interactPrompt != null) interactPrompt.SetActive(false);
+
+            if (BuildMenuUI.Instance != null && BuildMenuUI.Instance.IsOpen)
+            {
+                BuildMenuUI.Instance.CloseMenu();
+            }
         }
     }
 
     private void Update()
     {
         if (!isPlayerInside || player == null) return;
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
-        if (Input.GetKeyDown(KeyCode.Alpha1)) TryBuildTower(0);
-        else if (Input.GetKeyDown(KeyCode.Alpha2)) TryBuildTower(1);
-        else if (Input.GetKeyDown(KeyCode.Alpha3)) TryBuildTower(2);
-        else if (Input.GetKeyDown(KeyCode.Alpha4)) TryBuildTower(3);
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            if (BuildMenuUI.Instance.IsOpen)
+            {
+                BuildMenuUI.Instance.CloseMenu();
+            }
+            else
+            {
+                BuildMenuUI.Instance.OpenMenu(this, player);
+            }
+        }
     }
 
-    private void TryBuildTower(int index)
+    public void BuildTower(int index, PlayerController buyer)
     {
         if (index < 0 || index >= towerPrefabs.Length || towerPrefabs[index] == null) return;
 
         Tower selectedTower = towerPrefabs[index];
 
-        if (player.coins >= selectedTower.buildCost)
+        if (buyer.coins >= selectedTower.buildCost)
         {
             Instantiate(selectedTower.gameObject, transform.position, Quaternion.identity);
-            player.AddCoin(-selectedTower.buildCost);
+            buyer.AddCoin(-selectedTower.buildCost);
             Destroy(gameObject);
-        }
-        else
-        {
-            Debug.Log(selectedTower.towerName + " için yeterli altın yok! Gereken: " + selectedTower.buildCost);
         }
     }
 }
