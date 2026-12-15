@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class BuildSpot : MonoBehaviour
 {
@@ -7,6 +8,7 @@ public class BuildSpot : MonoBehaviour
 
     [Header("Prompt")]
     public GameObject interactPrompt;
+    public Vector3 promptOffset = new Vector3(0f, 0.8f, 0f);
 
     private bool isPlayerInside = false;
     private PlayerController player;
@@ -26,7 +28,12 @@ public class BuildSpot : MonoBehaviour
         {
             isPlayerInside = true;
             player = p;
-            if (interactPrompt != null) interactPrompt.SetActive(true);
+
+            if (interactPrompt != null)
+            {
+                interactPrompt.SetActive(true);
+                interactPrompt.transform.position = transform.position + promptOffset;
+            }
         }
     }
 
@@ -37,7 +44,11 @@ public class BuildSpot : MonoBehaviour
         {
             isPlayerInside = false;
             player = null;
-            if (interactPrompt != null) interactPrompt.SetActive(false);
+
+            if (interactPrompt != null)
+            {
+                interactPrompt.SetActive(false);
+            }
 
             if (BuildMenuUI.Instance != null && BuildMenuUI.Instance.IsOpen)
             {
@@ -51,7 +62,7 @@ public class BuildSpot : MonoBehaviour
         if (!isPlayerInside || player == null) return;
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             if (BuildMenuUI.Instance.IsOpen)
             {
@@ -74,6 +85,12 @@ public class BuildSpot : MonoBehaviour
         {
             Instantiate(selectedTower.gameObject, transform.position, Quaternion.identity);
             buyer.AddCoin(-selectedTower.buildCost);
+
+            if (interactPrompt != null)
+            {
+                interactPrompt.SetActive(false);
+            }
+
             Destroy(gameObject);
         }
     }

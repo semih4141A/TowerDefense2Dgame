@@ -2,13 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-
 [System.Serializable]
 public class WaveGroup
 {
     public GameObject enemyPrefab;
     public int count = 5;
-    public float spawnInterval = 0.5f;
+    public float spawnInterval = 0.1f;
 }
 
 [System.Serializable]
@@ -21,18 +20,12 @@ public class Wave
 
 public class WaveManager : MonoBehaviour
 {
-    [Header("Spawners")]
-    public Transform[] spawnPoints;
+    [Header("Paths (Each path's WP_0 is its spawn point)")]
+    public Waypoints[] paths;
 
     [Header("Wave List")]
     public List<Wave> waves;
-
-
-
     public event System.Action<int, int, string> OnWaveChanged;
-
-
-
     private int currentWaveIndex = 0;
     private int activeCoroutines = 0;
 
@@ -72,8 +65,6 @@ public class WaveManager : MonoBehaviour
         }
         else
         {
-
-
             while (GameObject.FindGameObjectsWithTag("Enemy").Length > 0)
             {
                 if (GameManager.Instance?.IsGameOver == true) yield break;
@@ -84,7 +75,6 @@ public class WaveManager : MonoBehaviour
             {
                 GameManager.Instance.WinGame();
             }
-
         }
     }
 
@@ -101,15 +91,21 @@ public class WaveManager : MonoBehaviour
 
     private void SpawnEnemy(GameObject enemyPrefab)
     {
-        if (spawnPoints.Length == 0 || enemyPrefab == null) return;
+        if (paths == null || paths.Length == 0 || enemyPrefab == null) return;
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
 
+        Waypoints chosenPath = paths[Random.Range(0, paths.Length)];
+        if (chosenPath == null || chosenPath.points == null || chosenPath.points.Length == 0) return;
 
-        Transform randomSpawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)];
+        Vector2 randomOffset = Random.insideUnitCircle * 0.3f;
+        Vector3 spawnPosition = chosenPath.points[0].position + (Vector3)randomOffset;
 
-        Vector2 randomOffset = Random.insideUnitCircle * 0.4f;
-        Vector3 spawnPosition = randomSpawnPoint.position + (Vector3)randomOffset;
+        GameObject enemyObj = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
 
-        Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+        Enemy enemyScript = enemyObj.GetComponent<Enemy>();
+        if (enemyScript != null)
+        {
+            enemyScript.SetPath(chosenPath);
+        }
     }
 }

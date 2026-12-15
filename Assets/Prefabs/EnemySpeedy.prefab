@@ -52,6 +52,9 @@ MonoBehaviour:
   movespeed: 8
   coinreward: 1
   damageToBase: 1
+  waypointReachDistance: 0.25
+  damageToPlayer: 1
+  attackCooldown: 1
   coinPrefab: {fileID: 531459611092601017, guid: 4246aa2c822500647bcd9926bc4ea01f, type: 3}
 --- !u!50 &5714465120507479569
 Rigidbody2D:
@@ -130,6 +133,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 2
   currentHealth: 2
+  flashOnDamage: 1
+  flashDuration: 0.1
 --- !u!58 &3012106600289456479
 CircleCollider2D:
   m_ObjectHideFlags: 0
