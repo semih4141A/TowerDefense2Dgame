@@ -56,7 +56,7 @@ public class Health : MonoBehaviour
     private IEnumerator FlashRoutine()
     {
         isFlashing = true;
-        spriteRenderer.color = Color.white;
+        spriteRenderer.color = Color.red;
         yield return new WaitForSeconds(flashDuration);
 
         if (spriteRenderer != null)
