@@ -178,3 +178,4 @@ MonoBehaviour:
   slowPercent: 0
   slowDuration: 2
   explosionEffectPrefab: {fileID: 1105512793077518781, guid: e61de61512011d644b6b2195ce7cbd7b, type: 3}
+  ringPrefab: {fileID: 5079608231482870528, guid: 34e5e3cab4054854d81ba7aad2a3d8fe, type: 3}

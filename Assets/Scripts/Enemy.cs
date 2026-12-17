@@ -103,6 +103,7 @@ public class Enemy : MonoBehaviour
     public void TakeDamage(int damage)
     {
         health.TakeDamage(damage);
+        SFXManager.Instance.PlayBulletHit();
     }
 
     private void HandleDeath()
@@ -116,6 +117,7 @@ public class Enemy : MonoBehaviour
         if (other.CompareTag("Base"))
         {
             other.GetComponent<Health>().TakeDamage(damageToBase);
+            SFXManager.Instance.PlayGetDamage();
             Destroy(gameObject);
         }
     }
@@ -128,6 +130,7 @@ public class Enemy : MonoBehaviour
             {
                 other.GetComponent<Health>().TakeDamage(damageToPlayer);
                 other.GetComponent<PlayerController>().ApplyKnockback(transform.position, knockbackForce);
+                SFXManager.Instance.PlayGetDamage();
                 lastAttackTime = Time.time;
             }
         }

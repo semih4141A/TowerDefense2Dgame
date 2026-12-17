@@ -84,16 +84,25 @@ public class Tower : MonoBehaviour
         if (piercingHoming != null)
         {
             piercingHoming.Setup(target, damage, bulletSpeed, maxPierceHits);
+            SFXManager.Instance.PlayBallista();
             return;
         }
 
         if (isHoming)
         {
             bulletGO.GetComponent<HomingBullet>().Setup(target, damage, bulletSpeed, explosionRadius, slowPercent, slowDuration);
+
+            if (explosionRadius > 0f)
+                SFXManager.Instance.PlayCannon();
+            else if (slowPercent > 0f)
+                SFXManager.Instance.PlayIceSpell();
+            else
+                SFXManager.Instance.PlayArrow();
         }
         else
         {
             bulletGO.GetComponent<Bullet>().Setup(damage, bulletSpeed, maxPierceHits);
+            SFXManager.Instance.PlayArrow();
         }
     }
 

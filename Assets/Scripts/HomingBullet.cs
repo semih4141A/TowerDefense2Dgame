@@ -16,6 +16,8 @@ public class HomingBullet : MonoBehaviour
     [Header("Visual Effects")]
     public GameObject explosionEffectPrefab;
 
+    [SerializeField] private ExplosionRing ringPrefab;
+
     private Transform target;
     private Vector3 lastDirection = Vector3.right;
 
@@ -84,6 +86,9 @@ public class HomingBullet : MonoBehaviour
 
             int splashDamage = Mathf.Max(1, Mathf.RoundToInt(damage * splashDamageMultiplier));
             Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
+            ExplosionRing ring = Instantiate(ringPrefab, transform.position, Quaternion.identity);
+            ring.Setup(explosionRadius);
+            SFXManager.Instance.PlayCannon();
 
             foreach (Collider2D hit in hits)
             {

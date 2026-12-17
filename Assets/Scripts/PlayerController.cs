@@ -136,6 +136,7 @@ public class PlayerController : MonoBehaviour
         {
             nextFireTime = Time.time + rifleFireRate;
             Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+            SFXManager.Instance.PlayRifleShot();
 
             GameObject flash = Instantiate(muzzleFlashPrefab, firePoint.position, firePoint.rotation);
             flash.transform.localScale *= rifleMuzzleScale;
@@ -146,6 +147,7 @@ public class PlayerController : MonoBehaviour
 
             GameObject flash = Instantiate(muzzleFlashPrefab, firePoint.position, firePoint.rotation);
             flash.transform.localScale *= shotgunMuzzleScale;
+            SFXManager.Instance.PlayShotgun();
 
             float startAngle = -shotgunSpreadAngle / 2f;
             float angleStep = shotgunSpreadAngle / (shotgunPelletCount - 1);
