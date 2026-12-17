@@ -80,13 +80,13 @@ MonoBehaviour:
   towerName: Ballista
   buildCost: 15
   firePoint: {fileID: 67907473469208914}
-  range: 9
+  range: 15
   fireRate: 0.2
   damage: 6
-  bulletSpeed: 28
-  isHoming: 0
-  bulletPrefab: {fileID: 6163297669726019788, guid: b2ab42def1a39974a9118814d372acd5, type: 3}
-  maxPierceHits: 6
+  bulletSpeed: 50
+  isHoming: 1
+  bulletPrefab: {fileID: 6163297669726019788, guid: 8606ca00f0971fc429b42c49edb4b9a3, type: 3}
+  maxPierceHits: 4
   explosionRadius: 0
   slowPercent: 0
   slowDuration: 2.5

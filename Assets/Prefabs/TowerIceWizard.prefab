@@ -80,12 +80,12 @@ MonoBehaviour:
   towerName: IceWizard
   buildCost: 8
   firePoint: {fileID: 67907473469208914}
-  range: 4.5
-  fireRate: 1
+  range: 10
+  fireRate: 0.8
   damage: 1
   bulletSpeed: 15
   isHoming: 1
-  bulletPrefab: {fileID: 6163297669726019788, guid: 9d0701fb37d4bf74192f4e9b703c7285, type: 3}
+  bulletPrefab: {fileID: 6163297669726019788, guid: 2f53f50314b0f304a9d2be80270698ba, type: 3}
   maxPierceHits: 1
   explosionRadius: 0
   slowPercent: 0.4

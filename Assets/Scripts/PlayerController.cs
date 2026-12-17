@@ -9,6 +9,14 @@ public class PlayerController : MonoBehaviour
     private Vector2 moveInput;
     private Rigidbody2D rb;
 
+    [Header("Player Visuals")]
+    public SpriteRenderer playerVisual;
+    public Sprite rifleSprite;
+    public Sprite idleSprite;
+    public Sprite shotgunSprite;
+    public float shootVisualDuration = 0.25f;
+    private float shootVisualTimer = 0f;
+
     [Header("Crosshair Shooting")]
     public Transform crosshair;
     public float crosshairDistance = 2f;
@@ -27,28 +35,33 @@ public class PlayerController : MonoBehaviour
     private Vector2 knockbackVelocity;
     private float knockbackTimer = 0f;
 
-
     [Header("Economy")]
     public int coins = 0;
-
 
     public event Action<int> OnCoinsChanged;
     public event Action<bool> OnWeaponChanged;
 
-
     private Vector2 mouseworldposition;
+
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        UpdatePlayerVisual();
     }
+
     private void Update()
     {
         if (GameManager.Instance?.IsGameEnded == true) return;
         if (Time.timeScale == 0f) return;
+
         mouseworldposition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-
-
         UpdateCrosshairPosition();
+
+        if (shootVisualTimer > 0f)
+        {
+            shootVisualTimer -= Time.deltaTime;
+        }
+        UpdatePlayerVisual();
     }
 
     private void FixedUpdate()
@@ -71,14 +84,12 @@ public class PlayerController : MonoBehaviour
         moveInput = value.Get<Vector2>();
     }
 
-
     private void OnAttack(InputValue value)
     {
         if (GameManager.Instance?.IsGameEnded == true) return;
         if (Time.time < nextFireTime) return;
 
         Shoot();
-
     }
 
     private void OnSwitchWeapon(InputValue value)
@@ -87,6 +98,7 @@ public class PlayerController : MonoBehaviour
 
         isShotgunMode = !isShotgunMode;
         OnWeaponChanged?.Invoke(isShotgunMode);
+        UpdatePlayerVisual();
         Debug.Log("Silah: " + (isShotgunMode ? "Shotgun" : "Rifle"));
     }
 
@@ -98,12 +110,28 @@ public class PlayerController : MonoBehaviour
         float angle = Mathf.Atan2(aimdirection.y, aimdirection.x) * Mathf.Rad2Deg;
         crosshair.rotation = Quaternion.Euler(0, 0, angle);
         transform.rotation = Quaternion.Euler(0, 0, angle);
+    }
 
+    private void UpdatePlayerVisual()
+    {
+        if (playerVisual == null) return;
+
+        if (isShotgunMode)
+        {
+            playerVisual.sprite = shotgunSprite;
+        }
+        else
+        {
+            playerVisual.sprite = (shootVisualTimer > 0f) ? rifleSprite : idleSprite;
+        }
     }
 
     private void Shoot()
     {
         if (Time.timeScale == 0f) return;
+
+        shootVisualTimer = shootVisualDuration;
+
         if (!isShotgunMode)
         {
             nextFireTime = Time.time + rifleFireRate;
@@ -136,7 +164,6 @@ public class PlayerController : MonoBehaviour
         coins += amount;
         OnCoinsChanged?.Invoke(coins);
         Debug.Log("Mevcut Altın: " + coins);
-
     }
 
     public void ApplyKnockback(Vector2 attackerPosition, float force)

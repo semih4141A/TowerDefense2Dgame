@@ -80,6 +80,13 @@ public class Tower : MonoBehaviour
 
         GameObject bulletGO = Instantiate(bulletPrefab, firePoint.position, bulletRotation);
 
+        PiercingHomingBullet piercingHoming = bulletGO.GetComponent<PiercingHomingBullet>();
+        if (piercingHoming != null)
+        {
+            piercingHoming.Setup(target, damage, bulletSpeed, maxPierceHits);
+            return;
+        }
+
         if (isHoming)
         {
             HomingBullet homing = bulletGO.GetComponent<HomingBullet>();
