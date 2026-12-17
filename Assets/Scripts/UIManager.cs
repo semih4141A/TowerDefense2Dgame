@@ -17,6 +17,9 @@ public class UIManager : MonoBehaviour
     [SerializeField] private float waveStayDuration = 1.2f;
     [SerializeField] private float waveFadeDuration = 0.8f;
 
+    [Header("Scene Settings")]
+    [SerializeField] private string mainMenuSceneName = "MainMenu";
+
     [Header("Dependencies")]
     [SerializeField] private PlayerController player;
     [SerializeField] private WaveManager waveManager;
@@ -95,5 +98,11 @@ public class UIManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void ReturnToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 }
