@@ -15,42 +15,31 @@ public class BuildSpot : MonoBehaviour
 
     private void Start()
     {
-        if (interactPrompt != null)
-        {
-            interactPrompt.SetActive(false);
-        }
+        interactPrompt.SetActive(false);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        PlayerController p = collision.GetComponent<PlayerController>();
-        if (p != null)
+        if (collision.CompareTag("Player"))
         {
             isPlayerInside = true;
-            player = p;
+            player = collision.GetComponent<PlayerController>();
 
-            if (interactPrompt != null)
-            {
-                interactPrompt.SetActive(true);
-                interactPrompt.transform.position = transform.position + promptOffset;
-            }
+            interactPrompt.SetActive(true);
+            interactPrompt.transform.position = transform.position + promptOffset;
         }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        PlayerController p = collision.GetComponent<PlayerController>();
-        if (p != null)
+        if (collision.CompareTag("Player"))
         {
             isPlayerInside = false;
             player = null;
 
-            if (interactPrompt != null)
-            {
-                interactPrompt.SetActive(false);
-            }
+            interactPrompt.SetActive(false);
 
-            if (BuildMenuUI.Instance != null && BuildMenuUI.Instance.IsOpen)
+            if (BuildMenuUI.Instance.IsOpen)
             {
                 BuildMenuUI.Instance.CloseMenu();
             }
@@ -59,10 +48,9 @@ public class BuildSpot : MonoBehaviour
 
     private void Update()
     {
-        if (!isPlayerInside || player == null) return;
-        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
+        if (!isPlayerInside || GameManager.Instance.IsGameOver) return;
 
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (Keyboard.current.eKey.wasPressedThisFrame)
         {
             if (BuildMenuUI.Instance.IsOpen)
             {
@@ -77,20 +65,13 @@ public class BuildSpot : MonoBehaviour
 
     public void BuildTower(int index, PlayerController buyer)
     {
-        if (index < 0 || index >= towerPrefabs.Length || towerPrefabs[index] == null) return;
-
         Tower selectedTower = towerPrefabs[index];
 
         if (buyer.coins >= selectedTower.buildCost)
         {
             Instantiate(selectedTower.gameObject, transform.position, Quaternion.identity);
             buyer.AddCoin(-selectedTower.buildCost);
-
-            if (interactPrompt != null)
-            {
-                interactPrompt.SetActive(false);
-            }
-
+            interactPrompt.SetActive(false);
             Destroy(gameObject);
         }
     }

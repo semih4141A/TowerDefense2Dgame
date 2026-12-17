@@ -54,9 +54,11 @@ MonoBehaviour:
   damageToBase: 3
   waypointReachDistance: 0.25
   minSpacing: 0.65
+  slowColor: {r: 0.111320674, g: 0.28905657, b: 1, a: 1}
   damageToPlayer: 2
   attackCooldown: 1
   coinPrefab: {fileID: 531459611092601017, guid: 4246aa2c822500647bcd9926bc4ea01f, type: 3}
+  deathEffectPrefab: {fileID: 1105512793077518781, guid: 4cc4256f093ee144d8ff2dc0130b5beb, type: 3}
 --- !u!50 &5714465120507479569
 Rigidbody2D:
   serializedVersion: 5

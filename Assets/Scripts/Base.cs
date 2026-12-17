@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class Base : MonoBehaviour
@@ -12,30 +11,16 @@ public class Base : MonoBehaviour
 
     private void OnEnable()
     {
-        if (health != null)
-        {
-
-            health.OnDeath += HandleBaseDestroyed;
-        }
+        health.OnDeath += HandleBaseDestroyed;
     }
 
     private void OnDisable()
     {
-        if (health != null)
-        {
-
-            health.OnDeath -= HandleBaseDestroyed;
-        }
+        health.OnDeath -= HandleBaseDestroyed;
     }
-
-
 
     private void HandleBaseDestroyed()
     {
-        if (GameManager.Instance != null)
-        {
-            GameManager.Instance.EndGame();
-        }
-
+        GameManager.Instance.EndGame();
     }
 }

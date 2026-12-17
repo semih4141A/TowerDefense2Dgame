@@ -13,6 +13,9 @@ public class HomingBullet : MonoBehaviour
     [Range(0f, 0.9f)] public float slowPercent = 0f;
     public float slowDuration = 2f;
 
+    [Header("Visual Effects")]
+    public GameObject explosionEffectPrefab;
+
     private Transform target;
     private Vector3 lastDirection = Vector3.right;
 
@@ -25,11 +28,8 @@ public class HomingBullet : MonoBehaviour
         slowPercent = _slowPercent;
         slowDuration = _slowDuration;
 
-        if (target != null)
-        {
-            lastDirection = (target.position - transform.position).normalized;
-            RotateTowards(lastDirection);
-        }
+        lastDirection = (target.position - transform.position).normalized;
+        RotateTowards(lastDirection);
     }
 
     private void Start()
@@ -71,11 +71,17 @@ public class HomingBullet : MonoBehaviour
             if (slowPercent > 0f)
             {
                 primaryEnemy.ApplySlow(slowPercent, slowDuration);
+                if (explosionRadius <= 0f)
+                {
+                    Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
+                }
             }
         }
 
         if (explosionRadius > 0f)
         {
+            Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
+
             int splashDamage = Mathf.Max(1, Mathf.RoundToInt(damage * splashDamageMultiplier));
             Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
 
@@ -84,7 +90,7 @@ public class HomingBullet : MonoBehaviour
                 if (!hit.CompareTag("Enemy")) continue;
 
                 Enemy splashEnemy = hit.GetComponent<Enemy>();
-                if (splashEnemy != null && splashEnemy != primaryEnemy)
+                if (splashEnemy != primaryEnemy)
                 {
                     splashEnemy.TakeDamage(splashDamage);
                     if (slowPercent > 0f)

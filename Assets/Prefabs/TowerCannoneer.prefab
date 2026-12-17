@@ -87,7 +87,7 @@ MonoBehaviour:
   isHoming: 1
   bulletPrefab: {fileID: 6163297669726019788, guid: 986f522e77027ba44b4065542855d29d, type: 3}
   maxPierceHits: 1
-  explosionRadius: 2.2
+  explosionRadius: 2
   slowPercent: 0
   slowDuration: 2.5
 --- !u!212 &-1498180639594954991

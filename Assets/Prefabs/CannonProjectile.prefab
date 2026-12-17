@@ -173,7 +173,8 @@ MonoBehaviour:
   speed: 15
   damage: 1
   lifetime: 5
-  explosionRadius: 0
+  explosionRadius: 2
   splashDamageMultiplier: 0.5
   slowPercent: 0
   slowDuration: 2
+  explosionEffectPrefab: {fileID: 1105512793077518781, guid: e61de61512011d644b6b2195ce7cbd7b, type: 3}

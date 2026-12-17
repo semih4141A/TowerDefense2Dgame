@@ -34,11 +34,8 @@ public class UIManager : MonoBehaviour
 
     private void OnDisable()
     {
-        if (GameManager.Instance != null)
-        {
-            GameManager.Instance.OnGameOver -= ShowGameOverScreen;
-            GameManager.Instance.OnGameWin -= ShowVictoryScreen;
-        }
+        GameManager.Instance.OnGameOver -= ShowGameOverScreen;
+        GameManager.Instance.OnGameWin -= ShowVictoryScreen;
 
         player.OnCoinsChanged -= UpdateCoins;
         waveManager.OnWaveChanged -= ShowWaveBanner;

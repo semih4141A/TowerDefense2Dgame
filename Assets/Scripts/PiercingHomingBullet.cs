@@ -23,11 +23,8 @@ public class PiercingHomingBullet : MonoBehaviour
         speed = _speed;
         pierceCount = _pierceCount;
 
-        if (target != null)
-        {
-            moveDirection = (target.position - transform.position).normalized;
-            RotateTowards(moveDirection);
-        }
+        moveDirection = (target.position - transform.position).normalized;
+        RotateTowards(moveDirection);
     }
 
     private void Start()
@@ -51,7 +48,7 @@ public class PiercingHomingBullet : MonoBehaviour
         if (!collision.CompareTag("Enemy")) return;
 
         Enemy enemy = collision.GetComponent<Enemy>();
-        if (enemy == null || hitEnemies.Contains(enemy)) return;
+        if (hitEnemies.Contains(enemy)) return;
 
         hitEnemies.Add(enemy);
         enemy.TakeDamage(damage);
@@ -78,7 +75,7 @@ public class PiercingHomingBullet : MonoBehaviour
             if (!hit.CompareTag("Enemy")) continue;
 
             Enemy enemy = hit.GetComponent<Enemy>();
-            if (enemy == null || hitEnemies.Contains(enemy)) continue;
+            if (hitEnemies.Contains(enemy)) continue;
 
             float dist = Vector2.Distance(transform.position, hit.transform.position);
             if (dist < minDistance)

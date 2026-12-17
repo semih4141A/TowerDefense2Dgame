@@ -27,22 +27,18 @@ public class GameManager : MonoBehaviour
 
     public void EndGame()
     {
-        if (IsGameOver || IsGameWon) return;
+        if (IsGameEnded) return;
 
         IsGameOver = true;
-
-
         OnGameOver?.Invoke();
         Time.timeScale = 0f;
     }
 
     public void WinGame()
     {
-        if (IsGameOver || IsGameWon) return;
+        if (IsGameEnded) return;
 
         IsGameWon = true;
-
-
         OnGameWin?.Invoke();
         Time.timeScale = 0f;
     }

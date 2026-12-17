@@ -177,3 +177,4 @@ MonoBehaviour:
   splashDamageMultiplier: 0.5
   slowPercent: 0
   slowDuration: 2
+  explosionEffectPrefab: {fileID: 1105512793077518781, guid: 9e7c0bdb24f6ebe4f8398ec8ecef43a1, type: 3}

@@ -4,13 +4,16 @@ public class Enemy : MonoBehaviour
 {
     [Header("Enemy Stats")]
     public float movespeed = 2f;
-    public int coinreward = 1;
     public int damageToBase = 1;
     public float waypointReachDistance = 0.15f;
     public float minSpacing = 0.65f;
 
     private float slowTimer = 0f;
     private float slowMultiplier = 1f;
+
+    private SpriteRenderer spriteRenderer;
+    private Color originalColor = Color.white;
+    public Color slowColor = new Color(0.4f, 0.75f, 1f, 1f);
 
     [Header("Player Attack Settings")]
     public int damageToPlayer = 1;
@@ -20,6 +23,7 @@ public class Enemy : MonoBehaviour
 
     [Header("Loot & Visuals")]
     public GameObject coinPrefab;
+    public GameObject deathEffectPrefab;
 
     private Waypoints currentPath;
     private int waypointIndex = 0;
@@ -35,38 +39,34 @@ public class Enemy : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         health = GetComponent<Health>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
-        if (rb != null)
-        {
-            rb.bodyType = RigidbodyType2D.Kinematic;
-        }
+        originalColor = spriteRenderer.color;
+        rb.bodyType = RigidbodyType2D.Kinematic;
     }
 
     private void OnEnable()
     {
-        if (health != null) health.OnDeath += HandleDeath;
+        health.OnDeath += HandleDeath;
     }
 
     private void OnDisable()
     {
-        if (health != null) health.OnDeath -= HandleDeath;
+        health.OnDeath -= HandleDeath;
     }
 
     public void SetPath(Waypoints path)
     {
         currentPath = path;
         waypointIndex = 0;
-        if (currentPath != null && currentPath.points.Length > 0)
-        {
-            transform.position = currentPath.points[0].position;
-        }
+        transform.position = currentPath.points[0].position;
     }
 
     private void FixedUpdate()
     {
         UpdateSlowTimer();
 
-        if (currentPath == null || currentPath.points == null || waypointIndex >= currentPath.points.Length) return;
+        if (currentPath == null || waypointIndex >= currentPath.points.Length) return;
 
         Vector2 currentPos = rb.position;
         Vector2 targetPos = currentPath.points[waypointIndex].position;
@@ -102,20 +102,20 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (health != null) health.TakeDamage(damage);
+        health.TakeDamage(damage);
     }
 
     private void HandleDeath()
     {
-        if (coinPrefab != null) Instantiate(coinPrefab, transform.position, Quaternion.identity);
+        Instantiate(deathEffectPrefab, transform.position, Quaternion.identity);
+        Instantiate(coinPrefab, transform.position, Quaternion.identity);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Base"))
         {
-            Health baseHealth = other.GetComponent<Health>();
-            if (baseHealth != null) baseHealth.TakeDamage(damageToBase);
+            other.GetComponent<Health>().TakeDamage(damageToBase);
             Destroy(gameObject);
         }
     }
@@ -126,21 +126,17 @@ public class Enemy : MonoBehaviour
         {
             if (Time.time >= lastAttackTime + attackCooldown)
             {
-                Health playerHealth = other.GetComponent<Health>();
-                if (playerHealth != null) playerHealth.TakeDamage(damageToPlayer);
-
-                PlayerController playerMovement = other.GetComponent<PlayerController>();
-                if (playerMovement != null) playerMovement.ApplyKnockback(transform.position, knockbackForce);
-
+                other.GetComponent<Health>().TakeDamage(damageToPlayer);
+                other.GetComponent<PlayerController>().ApplyKnockback(transform.position, knockbackForce);
                 lastAttackTime = Time.time;
             }
         }
 
         if (other.CompareTag("Enemy"))
         {
-            Enemy otherEnemy = other.GetComponent<Enemy>();
-            if (otherEnemy == null || currentPath == null || waypointIndex >= currentPath.points.Length) return;
+            if (currentPath == null || waypointIndex >= currentPath.points.Length) return;
 
+            Enemy otherEnemy = other.GetComponent<Enemy>();
             Vector2 moveDir = ((Vector2)currentPath.points[waypointIndex].position - rb.position).normalized;
             Vector2 toOther = otherEnemy.rb.position - rb.position;
 
@@ -176,7 +172,15 @@ public class Enemy : MonoBehaviour
         if (slowTimer > 0f)
         {
             slowTimer -= Time.fixedDeltaTime;
-            if (slowTimer <= 0f) slowMultiplier = 1f;
+            if (slowTimer <= 0f)
+            {
+                slowMultiplier = 1f;
+                spriteRenderer.color = originalColor;
+            }
+            else
+            {
+                spriteRenderer.color = slowColor;
+            }
         }
     }
 
@@ -185,5 +189,6 @@ public class Enemy : MonoBehaviour
         float targetMultiplier = Mathf.Clamp(1f - slowPercent, 0.1f, 1f);
         if (targetMultiplier < slowMultiplier || slowTimer <= 0f) slowMultiplier = targetMultiplier;
         slowTimer = Mathf.Max(slowTimer, duration);
+        spriteRenderer.color = slowColor;
     }
 }

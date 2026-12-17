@@ -17,6 +17,11 @@ public class PlayerController : MonoBehaviour
     public float shootVisualDuration = 0.25f;
     private float shootVisualTimer = 0f;
 
+    [Header("Visual Effects")]
+    public GameObject muzzleFlashPrefab;
+    public float rifleMuzzleScale = 1f;
+    public float shotgunMuzzleScale = 2f;
+
     [Header("Crosshair Shooting")]
     public Transform crosshair;
     public float crosshairDistance = 2f;
@@ -51,8 +56,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.Instance?.IsGameEnded == true) return;
-        if (Time.timeScale == 0f) return;
+        if (GameManager.Instance.IsGameEnded || Time.timeScale == 0f) return;
 
         mouseworldposition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         UpdateCrosshairPosition();
@@ -66,7 +70,7 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (GameManager.Instance?.IsGameEnded == true) return;
+        if (GameManager.Instance.IsGameEnded) return;
 
         Vector2 move = moveInput.normalized * moveSpeed;
 
@@ -86,20 +90,18 @@ public class PlayerController : MonoBehaviour
 
     private void OnAttack(InputValue value)
     {
-        if (GameManager.Instance?.IsGameEnded == true) return;
-        if (Time.time < nextFireTime) return;
+        if (GameManager.Instance.IsGameEnded || Time.time < nextFireTime) return;
 
         Shoot();
     }
 
     private void OnSwitchWeapon(InputValue value)
     {
-        if (GameManager.Instance?.IsGameEnded == true) return;
+        if (GameManager.Instance.IsGameEnded) return;
 
         isShotgunMode = !isShotgunMode;
         OnWeaponChanged?.Invoke(isShotgunMode);
         UpdatePlayerVisual();
-        Debug.Log("Silah: " + (isShotgunMode ? "Shotgun" : "Rifle"));
     }
 
     private void UpdateCrosshairPosition()
@@ -114,8 +116,6 @@ public class PlayerController : MonoBehaviour
 
     private void UpdatePlayerVisual()
     {
-        if (playerVisual == null) return;
-
         if (isShotgunMode)
         {
             playerVisual.sprite = shotgunSprite;
@@ -136,10 +136,17 @@ public class PlayerController : MonoBehaviour
         {
             nextFireTime = Time.time + rifleFireRate;
             Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+
+            GameObject flash = Instantiate(muzzleFlashPrefab, firePoint.position, firePoint.rotation);
+            flash.transform.localScale *= rifleMuzzleScale;
         }
         else
         {
             nextFireTime = Time.time + shotgunFireRate;
+
+            GameObject flash = Instantiate(muzzleFlashPrefab, firePoint.position, firePoint.rotation);
+            flash.transform.localScale *= shotgunMuzzleScale;
+
             float startAngle = -shotgunSpreadAngle / 2f;
             float angleStep = shotgunSpreadAngle / (shotgunPelletCount - 1);
 
@@ -149,11 +156,8 @@ public class PlayerController : MonoBehaviour
                 Quaternion rot = firePoint.rotation * Quaternion.Euler(0, 0, currentOffset);
                 GameObject pellet = Instantiate(bulletPrefab, firePoint.position, rot);
                 Bullet bulletScript = pellet.GetComponent<Bullet>();
-                if (bulletScript != null)
-                {
-                    bulletScript.maxHits = 2;
-                    bulletScript.knockbackForce = shotgunKnockback;
-                }
+                bulletScript.maxHits = 2;
+                bulletScript.knockbackForce = shotgunKnockback;
                 Destroy(pellet, shotgunBulletLifetime);
             }
         }
@@ -163,7 +167,6 @@ public class PlayerController : MonoBehaviour
     {
         coins += amount;
         OnCoinsChanged?.Invoke(coins);
-        Debug.Log("Mevcut Altın: " + coins);
     }
 
     public void ApplyKnockback(Vector2 attackerPosition, float force)

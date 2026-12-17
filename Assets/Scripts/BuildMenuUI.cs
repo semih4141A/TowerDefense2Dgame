@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using TMPro;
 
 public class BuildMenuUI : MonoBehaviour
@@ -15,22 +16,19 @@ public class BuildMenuUI : MonoBehaviour
     private BuildSpot currentSpot;
     private PlayerController currentPlayer;
 
-    public bool IsOpen { get { return menuPanel != null && menuPanel.activeSelf; } }
+    public bool IsOpen => menuPanel.activeSelf;
 
     private void Awake()
     {
         Instance = this;
-        if (menuPanel != null)
-        {
-            menuPanel.SetActive(false);
-        }
+        menuPanel.SetActive(false);
     }
 
     private void Update()
     {
         if (!IsOpen) return;
 
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             CloseMenu();
         }
@@ -46,12 +44,11 @@ public class BuildMenuUI : MonoBehaviour
 
         for (int i = 0; i < towerButtons.Length; i++)
         {
-            if (i < spot.towerPrefabs.Length && spot.towerPrefabs[i] != null)
+            if (i < spot.towerPrefabs.Length)
             {
                 Tower t = spot.towerPrefabs[i];
                 towerButtons[i].gameObject.SetActive(true);
-                buttonLabels[i].text = t.towerName + " (" + t.buildCost + " Gold)";
-
+                buttonLabels[i].text = $"{t.towerName} ({t.buildCost} Gold)";
                 towerButtons[i].interactable = player.coins >= t.buildCost;
             }
             else
@@ -74,10 +71,7 @@ public class BuildMenuUI : MonoBehaviour
 
     public void OnSelectTower(int index)
     {
-        if (currentSpot != null && currentPlayer != null)
-        {
-            currentSpot.BuildTower(index, currentPlayer);
-        }
+        currentSpot.BuildTower(index, currentPlayer);
         CloseMenu();
     }
 }

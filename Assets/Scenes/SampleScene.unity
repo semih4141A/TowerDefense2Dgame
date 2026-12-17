@@ -9085,7 +9085,7 @@ Transform:
   m_GameObject: {fileID: 1023150953}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 0, z: 0}
+  m_LocalPosition: {x: 0.5, y: -0.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9580,6 +9580,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1153851591}
   m_CullTransparentMesh: 1
+--- !u!1001 &1168569070
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -21.126907
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.7687458
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345736066084009209, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8250136987425892831, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
+      propertyPath: m_Name
+      value: TowerIceWizard
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0bcf79cdab88b3841b9ad3b3057897fa, type: 3}
 --- !u!1 &1197469536
 GameObject:
   m_ObjectHideFlags: 0
@@ -10485,6 +10542,7 @@ MonoBehaviour:
   paths:
   - {fileID: 608138111}
   - {fileID: 417286280}
+  initialDelay: 5
   waves:
   - waveName: Wave 1
     waveGroups:
@@ -37588,6 +37646,9 @@ MonoBehaviour:
   idleSprite: {fileID: 21300000, guid: 25c116414cd817c40bd5f50d7bba6002, type: 3}
   shotgunSprite: {fileID: 21300000, guid: 5d4ecffdb963f0041ae69c29ced6966e, type: 3}
   shootVisualDuration: 0.25
+  muzzleFlashPrefab: {fileID: 1105512793077518781, guid: df5e8cad523081f4faca23d52a12083f, type: 3}
+  rifleMuzzleScale: 1
+  shotgunMuzzleScale: 2
   crosshair: {fileID: 253694703}
   crosshairDistance: 2
   firePoint: {fileID: 1023150954}
@@ -38383,3 +38444,4 @@ SceneRoots:
   - {fileID: 847478083}
   - {fileID: 447970275}
   - {fileID: 1791118024}
+  - {fileID: 1168569070}

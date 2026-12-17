@@ -14,7 +14,6 @@ public class Health : MonoBehaviour
 
     public event Action OnTakeDamage;
     public event Action OnDeath;
-
     public event Action<int, int> OnHealthChanged;
 
     private SpriteRenderer spriteRenderer;
@@ -28,20 +27,18 @@ public class Health : MonoBehaviour
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
 
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        if (spriteRenderer != null)
-        {
-            originalColor = spriteRenderer.color;
-        }
+        originalColor = spriteRenderer.color;
     }
 
     public void TakeDamage(int damage)
     {
         if (isDead) return;
+
         currentHealth -= damage;
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
         OnTakeDamage?.Invoke();
 
-        if (flashOnDamage && spriteRenderer != null && !isFlashing)
+        if (flashOnDamage && !isFlashing)
         {
             StopAllCoroutines();
             StartCoroutine(FlashRoutine());
@@ -58,11 +55,7 @@ public class Health : MonoBehaviour
         isFlashing = true;
         spriteRenderer.color = Color.red;
         yield return new WaitForSeconds(flashDuration);
-
-        if (spriteRenderer != null)
-        {
-            spriteRenderer.color = originalColor;
-        }
+        spriteRenderer.color = originalColor;
         isFlashing = false;
     }
 
@@ -72,13 +65,9 @@ public class Health : MonoBehaviour
         isDead = true;
         OnDeath?.Invoke();
 
-        Collider2D col = GetComponent<Collider2D>();
-        if (col != null) col.enabled = false;
+        GetComponent<Collider2D>().enabled = false;
 
-
-
-        float delay = (flashOnDamage && spriteRenderer != null) ? flashDuration : 0f;
-
+        float delay = flashOnDamage ? flashDuration : 0f;
         Destroy(gameObject, delay);
     }
 }

@@ -32,7 +32,7 @@ public class Tower : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
+        if (GameManager.Instance.IsGameOver) return;
 
         fireCountdown -= Time.deltaTime;
         FindNearestTarget();
@@ -89,19 +89,11 @@ public class Tower : MonoBehaviour
 
         if (isHoming)
         {
-            HomingBullet homing = bulletGO.GetComponent<HomingBullet>();
-            if (homing != null)
-            {
-                homing.Setup(target, damage, bulletSpeed, explosionRadius, slowPercent, slowDuration);
-            }
+            bulletGO.GetComponent<HomingBullet>().Setup(target, damage, bulletSpeed, explosionRadius, slowPercent, slowDuration);
         }
         else
         {
-            Bullet piercingBullet = bulletGO.GetComponent<Bullet>();
-            if (piercingBullet != null)
-            {
-                piercingBullet.Setup(damage, bulletSpeed, maxPierceHits);
-            }
+            bulletGO.GetComponent<Bullet>().Setup(damage, bulletSpeed, maxPierceHits);
         }
     }
 

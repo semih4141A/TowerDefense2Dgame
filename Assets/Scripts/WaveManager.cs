@@ -23,6 +23,9 @@ public class WaveManager : MonoBehaviour
     [Header("Paths (Each path's WP_0 is its spawn point)")]
     public Waypoints[] paths;
 
+    [Header("Initial Delay")]
+    public float initialDelay = 5f;
+
     [Header("Wave List")]
     public List<Wave> waves;
     public event System.Action<int, int, string> OnWaveChanged;
@@ -33,13 +36,19 @@ public class WaveManager : MonoBehaviour
     {
         if (waves.Count > 0)
         {
-            StartCoroutine(StartNextWave());
+            StartCoroutine(StartFirstWaveWithDelay());
         }
+    }
+
+    private IEnumerator StartFirstWaveWithDelay()
+    {
+        yield return new WaitForSeconds(initialDelay);
+        StartCoroutine(StartNextWave());
     }
 
     private IEnumerator StartNextWave()
     {
-        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) yield break;
+        if (GameManager.Instance.IsGameOver) yield break;
         Wave currentWave = waves[currentWaveIndex];
         OnWaveChanged?.Invoke(currentWaveIndex + 1, waves.Count, currentWave.waveName);
         activeCoroutines = currentWave.waveGroups.Count;
@@ -58,7 +67,7 @@ public class WaveManager : MonoBehaviour
         currentWaveIndex++;
         if (currentWaveIndex < waves.Count)
         {
-            if (GameManager.Instance != null && GameManager.Instance.IsGameOver) yield break;
+            if (GameManager.Instance.IsGameOver) yield break;
 
             yield return new WaitForSeconds(currentWave.delayBeforeNextWave);
             StartCoroutine(StartNextWave());
@@ -67,11 +76,11 @@ public class WaveManager : MonoBehaviour
         {
             while (GameObject.FindGameObjectsWithTag("Enemy").Length > 0)
             {
-                if (GameManager.Instance?.IsGameOver == true) yield break;
+                if (GameManager.Instance.IsGameOver) yield break;
                 yield return new WaitForSeconds(0.5f);
             }
 
-            if (GameManager.Instance?.IsGameOver == false)
+            if (!GameManager.Instance.IsGameOver)
             {
                 GameManager.Instance.WinGame();
             }
@@ -91,21 +100,13 @@ public class WaveManager : MonoBehaviour
 
     private void SpawnEnemy(GameObject enemyPrefab)
     {
-        if (paths == null || paths.Length == 0 || enemyPrefab == null) return;
-        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
+        if (GameManager.Instance.IsGameOver) return;
 
         Waypoints chosenPath = paths[Random.Range(0, paths.Length)];
-        if (chosenPath == null || chosenPath.points == null || chosenPath.points.Length == 0) return;
-
         Vector2 randomOffset = Random.insideUnitCircle * 0.3f;
         Vector3 spawnPosition = chosenPath.points[0].position + (Vector3)randomOffset;
 
         GameObject enemyObj = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
-
-        Enemy enemyScript = enemyObj.GetComponent<Enemy>();
-        if (enemyScript != null)
-        {
-            enemyScript.SetPath(chosenPath);
-        }
+        enemyObj.GetComponent<Enemy>().SetPath(chosenPath);
     }
 }
